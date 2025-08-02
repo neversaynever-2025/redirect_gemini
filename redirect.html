@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>跳轉中...</title>
+</head>
+<body>
+    <p>正在為您跳轉...</p>
+    <script>
+        // 獲取 URL 中的所有參數
+        const params = new URLSearchParams(window.location.search);
+        
+        // 讀取名為 'target' 的參數值
+        const targetUrl = params.get('target');
+
+        // 檢查是否成功讀取到目標網址
+        if (targetUrl) {
+            // 如果有，就執行跳轉
+            window.location.href = targetUrl;
+        } else {
+            // 如果沒有 'target' 參數，可以導向一個預設的頁面
+            // 或者顯示錯誤訊息
+            document.body.innerHTML = '<h1>錯誤：缺少目標網址參數！</h1>';
+        }
+    </script>
+</body>
+</html>
